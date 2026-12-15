@@ -63,9 +63,11 @@ conversation references:
       --rationale "Three distinct conversation records contain this coded signal." \
       --proposed-by operator-1
 
-A different named reviewer must review it using proposal-review. Approval means only
-approved for separate implementation review. It does not alter strategy rules or
-authorize runtime behavior.
+A different reviewer must review it using proposal-review. The proposer and reviewer
+fields are operator-supplied identifiers, not authenticated identities; the package
+does not implement user authentication or cryptographic separation of duties.
+Approval means only approved for separate implementation review. It does not alter
+strategy rules or authorize runtime behavior.
 
 ## Data handling
 

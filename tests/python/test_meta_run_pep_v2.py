@@ -65,6 +65,18 @@ class PEPv21Tests(unittest.TestCase):
         with self.assertRaises(GateHold):
             verify_jwt_and_pep(f"{header}.{payload}.", self.proposal, self.keyring, now=NOW)
 
+    def test_es256_rejected_until_jwt001_amendment(self):
+        header = self.b64url(json.dumps({"alg": "ES256", "kid": "gate-2026-01"}, separators=(",", ":")).encode())
+        payload = self.b64url(json.dumps(self.claims, separators=(",", ":")).encode())
+        with self.assertRaises(GateHold):
+            verify_jwt_and_pep(f"{header}.{payload}.dummy", self.proposal, self.keyring, now=NOW)
+
+    def test_payload_alg_claim_must_match_header(self):
+        claims = dict(self.claims)
+        claims["alg"] = "ES256"
+        with self.assertRaises(GateHold):
+            verify_jwt_and_pep(self.token(claims=claims), self.proposal, self.keyring, now=NOW)
+
     def test_hs256_with_public_key_rejected(self):
         header = self.b64url(json.dumps({"alg": "HS256", "kid": "gate-2026-01"}, separators=(",", ":")).encode())
         payload = self.b64url(json.dumps(self.claims, separators=(",", ":")).encode())

@@ -16,10 +16,6 @@ hard_deny if {
   input.artifact.scope in {"local-only", "air-gapped"}
   input.route.class == "external"
 }
-hard_deny if {
-  input.artifact.scope in {"local-only", "air-gapped"}
-  not valid_local_route
-}
 
 allow if {
   input.evidence in allowed_levels

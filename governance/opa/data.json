@@ -1,0 +1,11 @@
+{
+  "kairoseed": {
+    "gate_config": {
+      "local_model_sha256": null,
+      "cloud_enabled": false,
+      "cloud_provider_identity": null,
+      "cloud_api_version": null,
+      "cloud_endpoint": null
+    }
+  }
+}
